@@ -39,6 +39,8 @@
     font-weight:600;padding:9px 16px;border-radius:8px;margin:4px 10px 4px 0;font-size:14px}
   .cta a.ghost{background:transparent;color:#dfe7ec;border:1px solid #55677a}
   .cta a:hover{text-decoration:none;filter:brightness(1.05)}
+  .ic{width:15px;height:15px;fill:currentColor;flex:0 0 auto}
+  footer .ic{width:14px;height:14px;vertical-align:-2px;margin-right:3px}
 
   /* sections */
   section{padding:46px 0;border-bottom:1px solid var(--line)}
@@ -96,6 +98,14 @@
 </head>
 <body>
 
+<svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
+  <symbol id="i-mail" viewBox="0 0 24 24"><path d="M20 4H4c-1.1 0-2 .9-2 2v12c0 1.1.9 2 2 2h16c1.1 0 2-.9 2-2V6c0-1.1-.9-2-2-2zm0 4l-8 5-8-5V6l8 5 8-5v2z"/></symbol>
+  <symbol id="i-linkedin" viewBox="0 0 24 24"><path d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433c-1.144 0-2.063-.926-2.063-2.065 0-1.138.92-2.063 2.063-2.063 1.14 0 2.064.925 2.064 2.063 0 1.139-.925 2.065-2.064 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z"/></symbol>
+  <symbol id="i-github" viewBox="0 0 24 24"><path d="M12 .297c-6.63 0-12 5.373-12 12 0 5.303 3.438 9.8 8.205 11.385.6.113.82-.258.82-.577 0-.285-.01-1.04-.015-2.04-3.338.724-4.042-1.61-4.042-1.61C4.422 18.07 3.633 17.7 3.633 17.7c-1.087-.744.084-.729.084-.729 1.205.084 1.838 1.236 1.838 1.236 1.07 1.835 2.809 1.305 3.495.998.108-.776.417-1.305.76-1.605-2.665-.3-5.466-1.332-5.466-5.93 0-1.31.465-2.38 1.235-3.22-.135-.303-.54-1.523.105-3.176 0 0 1.005-.322 3.3 1.23.96-.267 1.98-.399 3-.405 1.02.006 2.04.138 3 .405 2.28-1.552 3.285-1.23 3.285-1.23.645 1.653.24 2.873.12 3.176.765.84 1.23 1.91 1.23 3.22 0 4.61-2.805 5.625-5.475 5.92.42.36.81 1.096.81 2.22 0 1.606-.015 2.896-.015 3.286 0 .315.21.69.825.57C20.565 22.092 24 17.592 24 12.297c0-6.627-5.373-12-12-12"/></symbol>
+  <symbol id="i-scholar" viewBox="0 0 24 24"><path d="M5.242 13.769L0 9.5 12 0l12 9.5-5.242 4.269C17.548 11.249 14.978 9.5 12 9.5c-2.977 0-5.548 1.748-6.758 4.269zM12 10a7 7 0 1 0 0 14 7 7 0 0 0 0-14z"/></symbol>
+  <symbol id="i-download" viewBox="0 0 24 24"><path d="M19 9h-4V3H9v6H5l7 7 7-7zM5 18v2h14v-2H5z"/></symbol>
+</svg>
+
 <nav>
   <div class="wrap">
     <span class="brand">Akshay Ram Ramchandra</span>
@@ -119,11 +129,11 @@
         and prototype through experimentation to models running in production. MS in Computer
         Science, 14 publications.</p>
       <div class="cta">
-        <a href="mailto:akshay.r.ramchandra@gmail.com">✉ Email</a>
-        <a class="ghost" href="https://www.linkedin.com/in/akshay-ram-ramchandra-597b79105/" target="_blank" rel="noopener">in LinkedIn</a>
-        <a class="ghost" href="https://github.com/ar-ramchandra" target="_blank" rel="noopener">⌥ GitHub</a>
-        <a class="ghost" href="https://scholar.google.com/citations?user=uY2CMloAAAAJ" target="_blank" rel="noopener">🎓 Scholar</a>
-        <a class="ghost" href="assets/akshay-ram-ramchandra-cv.pdf" target="_blank" rel="noopener">⇩ Resume (PDF)</a>
+        <a href="mailto:akshay.r.ramchandra@gmail.com"><svg class="ic"><use href="#i-mail"/></svg>Email</a>
+        <a class="ghost" href="https://www.linkedin.com/in/akshay-ram-ramchandra-597b79105/" target="_blank" rel="noopener"><svg class="ic"><use href="#i-linkedin"/></svg>LinkedIn</a>
+        <a class="ghost" href="https://github.com/ar-ramchandra" target="_blank" rel="noopener"><svg class="ic"><use href="#i-github"/></svg>GitHub</a>
+        <a class="ghost" href="https://scholar.google.com/citations?user=uY2CMloAAAAJ" target="_blank" rel="noopener"><svg class="ic"><use href="#i-scholar"/></svg>Scholar</a>
+        <a class="ghost" href="assets/akshay-ram-ramchandra-cv.pdf" download="Akshay-Ram-Ramchandra-Resume.pdf"><svg class="ic"><use href="#i-download"/></svg>Resume (PDF)</a>
       </div>
     </div>
   </div>
@@ -232,20 +242,20 @@
     <h2>Publications</h2>
     <p class="note">14 publications, 43 citations. Full list on
       <a href="https://scholar.google.com/citations?user=uY2CMloAAAAJ" target="_blank" rel="noopener">Google Scholar</a>.</p>
-    <div class="pub"><span class="n">1</span><div><a href="https://scholar.google.com/scholar?q=Ramchandra+Trajectory+Prediction+kNN+Regressor+Aerospace" target="_blank" rel="noopener">Trajectory Prediction Using kNN Regressor</a><div class="venue">IEEE Aerospace, 2024</div></div></div>
-    <div class="pub"><span class="n">2</span><div><a href="https://scholar.google.com/scholar?q=Ramchandra+Detecting+GPS+Interference+ADS-B+Electronics" target="_blank" rel="noopener">Detecting GPS Interference Using ADS-B</a><div class="venue">Electronics (MDPI), 2024</div></div></div>
-    <div class="pub"><span class="n">3</span><div><a href="https://scholar.google.com/scholar?q=Ramchandra+UAS+Battery+Drain+Access" target="_blank" rel="noopener">Hybrid ML Models for Battery Drain Estimation</a><div class="venue">IEEE Access, 2024</div></div></div>
-    <div class="pub"><span class="n">4</span><div><a href="https://scholar.google.com/scholar?q=Ramchandra+Transformer+Neural+Networks+Anomaly+DERs" target="_blank" rel="noopener">Transformer Neural Networks for Anomaly Detection in DERs</a><div class="venue">ICEEGE, 2024</div></div></div>
-    <div class="pub"><span class="n">5</span><div><a href="https://scholar.google.com/scholar?q=Ramchandra+False+Data+Injection+Attacks+DER+Inverters+NAPS" target="_blank" rel="noopener">False Data Injection Attacks in DER Inverters</a><div class="venue">NAPS, 2024</div></div></div>
-    <div class="pub"><span class="n">6</span><div><a href="https://scholar.google.com/scholar?q=Ramchandra+Estimating+GPS+ADS-B+Dropouts+OpenSky" target="_blank" rel="noopener">Estimating GPS/ADS-B Dropouts (OpenSky)</a><div class="venue">IEEE CCWC, 2024</div></div></div>
-    <div class="pub"><span class="n">7</span><div><a href="https://scholar.google.com/scholar?q=Ramchandra+Safe+Navigation+UAVs+Transmission+Lines" target="_blank" rel="noopener">Predictive Modeling for Safe UAV Navigation near HV Lines</a><div class="venue">ICEEGE, 2024</div></div></div>
-    <div class="pub"><span class="n">8</span><div><a href="https://scholar.google.com/scholar?q=Ramchandra+UAS+Electric+Magnetic+Field+Distribution" target="_blank" rel="noopener">UAS-Guided E and H Field Distribution</a><div class="venue">2024</div></div></div>
-    <div class="pub"><span class="n">9</span><div><a href="https://scholar.google.com/scholar?q=Ramchandra+Anomaly+Detection+Trajectory+Prediction+ADS-B+thesis" target="_blank" rel="noopener">Anomaly Detection &amp; Trajectory Prediction, ADS-B (MS Thesis)</a><div class="venue">University of North Dakota, 2023</div></div></div>
-    <div class="pub"><span class="n">10</span><div><a href="https://scholar.google.com/scholar?q=Ramchandra+Acoustic+Detection+UAS+Edge+Analytics" target="_blank" rel="noopener">Acoustic Detection of UAS with Edge Analytics</a><div class="venue">2023</div></div></div>
-    <div class="pub"><span class="n">11</span><div><a href="https://scholar.google.com/scholar?q=Ramchandra+Cyber+Fraud+Protecting+Seniors+EIT" target="_blank" rel="noopener">Cyber Fraud &amp; Protecting US Seniors</a><div class="venue">IEEE EIT, 2022</div></div></div>
-    <div class="pub"><span class="n">12</span><div><a href="https://scholar.google.com/scholar?q=Ramchandra+Evaluation+US+5G+Testbeds+Pathways+6G" target="_blank" rel="noopener">Evaluation of US 5G Testbeds, Pathways to 6G</a><div class="venue">ICMC, 2026</div></div></div>
-    <div class="pub"><span class="n">13</span><div><a href="https://scholar.google.com/scholar?q=Ramchandra+Intent+Based+Network+Management+YANG+Protocols" target="_blank" rel="noopener">Intent-Based Network Management (YANG Protocols)</a><div class="venue">Cyber Awareness &amp; Research Symposium, 2025</div></div></div>
-    <div class="pub"><span class="n">14</span><div><a href="https://scholar.google.com/scholar?q=Ramchandra+Testbed+Access+Security+Evaluation+Reporting+Framework" target="_blank" rel="noopener">Testbed Access Security &amp; Reporting Framework</a><div class="venue">Cyber Awareness &amp; Research Symposium, 2025</div></div></div>
+    <div class="pub"><span class="n">1</span><div><a href="https://scholar.google.com/scholar?q=Ramchandra+Cyber+fraud+economics+scam+types+protect+US+seniors" target="_blank" rel="noopener">Cyber fraud economics, scam types, and potential measures to protect US seniors</a><div class="venue">IEEE EIT, 2022 &middot; cited by 18</div></div></div>
+    <div class="pub"><span class="n">2</span><div><a href="https://scholar.google.com/scholar?q=Ramchandra+UAS-Guided+Electric+Magnetic+Field+High-Voltage+Multi-Stage+Hybrid+Machine+Learning" target="_blank" rel="noopener">UAS-Guided Analysis of Electric and Magnetic Field Distribution in High-Voltage Transmission Lines and Multi-Stage Hybrid ML Models</a><div class="venue">IEEE Access, 2024 &middot; cited by 11</div></div></div>
+    <div class="pub"><span class="n">3</span><div><a href="https://scholar.google.com/scholar?q=Ramchandra+Transformer+neural+networks+intrusion+diagnostic+anomaly+detection+distributed+energy+resources" target="_blank" rel="noopener">Transformer neural networks for intrusion diagnostic unit and anomaly detection in distributed energy resources</a><div class="venue">ICEEGE, 2024 &middot; cited by 8</div></div></div>
+    <div class="pub"><span class="n">4</span><div><a href="https://scholar.google.com/scholar?q=Ramchandra+Modeling+Evaluation+False+Data+Injection+Attacks+DER+Inverters" target="_blank" rel="noopener">Modeling and Evaluation of False Data Injection Attacks in DER Inverters</a><div class="venue">North American Power Symposium (NAPS), 2024 &middot; cited by 3</div></div></div>
+    <div class="pub"><span class="n">5</span><div><a href="https://scholar.google.com/scholar?q=Ramchandra+Anomaly+Detection+Trajectory+Prediction+Models+ADS-B+Datasets" target="_blank" rel="noopener">Anomaly Detection and Trajectory Prediction Models for ADS-B Datasets</a><div class="venue">MS Thesis, University of North Dakota, 2023 &middot; cited by 2</div></div></div>
+    <div class="pub"><span class="n">6</span><div><a href="https://scholar.google.com/scholar?q=Ramchandra+Estimating+GPS+ADS-B+Dropouts+OpenSky+Network+Platform" target="_blank" rel="noopener">Estimating GPS/ADS-B Dropouts in the OpenSky Network Platform</a><div class="venue">IEEE CCWC, 2024 &middot; cited by 1</div></div></div>
+    <div class="pub"><span class="n">7</span><div><a href="https://scholar.google.com/scholar?q=Ramchandra+Evaluation+US+5G+Testbeds+Limitations+Trends+Pathways+6G" target="_blank" rel="noopener">Evaluation of US 5G Testbeds: Limitations, Trends, and Pathways to 6G</a><div class="venue">ICMC, 2026</div></div></div>
+    <div class="pub"><span class="n">8</span><div><a href="https://scholar.google.com/scholar?q=Ramchandra+Towards+Intent+Based+Network+Management+YANG+Protocols" target="_blank" rel="noopener">Towards Intent-Based Network Management: Evaluation of YANG-Based Protocols</a><div class="venue">Cyber Awareness &amp; Research Symposium, 2025</div></div></div>
+    <div class="pub"><span class="n">9</span><div><a href="https://scholar.google.com/scholar?q=Ramchandra+Testbed+Access+Security+Evaluation+Reporting+Framework" target="_blank" rel="noopener">Testbed Access Security Evaluation and Reporting Framework</a><div class="venue">Cyber Awareness &amp; Research Symposium, 2025</div></div></div>
+    <div class="pub"><span class="n">10</span><div><a href="https://scholar.google.com/scholar?q=Ramchandra+Predictive+Modeling+Safe+Navigation+UAVs+High+Voltage+Transmission+Lines" target="_blank" rel="noopener">Predictive Modeling for Safe Navigation of UAVs Near High-Voltage Transmission Lines</a><div class="venue">ICEEGE, 2024</div></div></div>
+    <div class="pub"><span class="n">11</span><div><a href="https://scholar.google.com/scholar?q=Ramchandra+Trajectory+Prediction+Model+Navigation+Surveillance+kNN+Regressor" target="_blank" rel="noopener">Trajectory Prediction Model for Accurate Navigation and Surveillance Using kNN Regressor</a><div class="venue">IEEE Aerospace Conference, 2024</div></div></div>
+    <div class="pub"><span class="n">12</span><div><a href="https://scholar.google.com/scholar?q=Ramchandra+Detecting+GPS+Interference+Automatic+Dependent+Surveillance+Broadcast+Data" target="_blank" rel="noopener">Detecting GPS Interference Using Automatic Dependent Surveillance-Broadcast Data</a><div class="venue">Electronics 13(16), MDPI, 2024</div></div></div>
+    <div class="pub"><span class="n">13</span><div><a href="https://scholar.google.com/scholar?q=Ramchandra+UAS-Guided+Electric+Magnetic+Field+Data+Distribution+Across+Transmission+Lines" target="_blank" rel="noopener">UAS-Guided Electric and Magnetic Field Data Distribution Across Transmission Lines</a><div class="venue">2024</div></div></div>
+    <div class="pub"><span class="n">14</span><div><a href="https://scholar.google.com/scholar?q=Ramchandra+Acoustic+Detection+UAS+Edge+Analytics" target="_blank" rel="noopener">Acoustic Detection of UAS With Edge Analytics</a><div class="venue">2023</div></div></div>
   </div>
 </section>
 
@@ -259,11 +269,11 @@
 
 <footer>
   <div class="wrap">
-    © 2026 Akshay Ram Ramchandra ·
-    <a href="mailto:akshay.r.ramchandra@gmail.com">Email</a> ·
-    <a href="https://www.linkedin.com/in/akshay-ram-ramchandra-597b79105/" target="_blank" rel="noopener">LinkedIn</a> ·
-    <a href="https://github.com/ar-ramchandra" target="_blank" rel="noopener">GitHub</a> ·
-    <a href="https://scholar.google.com/citations?user=uY2CMloAAAAJ" target="_blank" rel="noopener">Scholar</a>
+    © 2026 Akshay Ram Ramchandra &nbsp;·&nbsp;
+    <a href="mailto:akshay.r.ramchandra@gmail.com"><svg class="ic"><use href="#i-mail"/></svg>Email</a> ·
+    <a href="https://www.linkedin.com/in/akshay-ram-ramchandra-597b79105/" target="_blank" rel="noopener"><svg class="ic"><use href="#i-linkedin"/></svg>LinkedIn</a> ·
+    <a href="https://github.com/ar-ramchandra" target="_blank" rel="noopener"><svg class="ic"><use href="#i-github"/></svg>GitHub</a> ·
+    <a href="https://scholar.google.com/citations?user=uY2CMloAAAAJ" target="_blank" rel="noopener"><svg class="ic"><use href="#i-scholar"/></svg>Scholar</a>
   </div>
 </footer>
 
