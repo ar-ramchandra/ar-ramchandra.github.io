@@ -3,8 +3,34 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Akshay Ram Ramchandra — Applied AI/ML Engineer</title>
-<meta name="description" content="Akshay Ram Ramchandra — Applied AI/ML Engineer. Agentic AI, LLMs, Computer Vision and MLOps. MS Computer Science, 14 publications.">
+<title>Akshay Ram Ramchandra — Applied AI/ML Engineer &amp; Security Researcher</title>
+<meta name="description" content="Akshay Ram Ramchandra, Research Engineer at UND's Center for Cyber Security Research. Applied AI/ML, AI agent security and power-grid security. 14 publications.">
+<meta name="author" content="Akshay Ram Ramchandra">
+<link rel="canonical" href="https://ar-ramchandra.github.io/">
+<meta property="og:type" content="profile">
+<meta property="og:url" content="https://ar-ramchandra.github.io/">
+<meta property="og:title" content="Akshay Ram Ramchandra — Applied AI/ML Engineer &amp; Security Researcher">
+<meta property="og:description" content="Research Engineer at UND's Center for Cyber Security Research. Applied AI/ML, AI agent security and power-grid security.">
+<meta property="og:image" content="https://ar-ramchandra.github.io/assets/photo.jpg">
+<meta name="twitter:card" content="summary">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "Person",
+  "name": "Akshay Ram Ramchandra",
+  "url": "https://ar-ramchandra.github.io/",
+  "image": "https://ar-ramchandra.github.io/assets/photo.jpg",
+  "jobTitle": "Research Engineer",
+  "worksFor": {"@type": "Organization", "name": "Center for Cyber Security Research, University of North Dakota"},
+  "alumniOf": {"@type": "CollegeOrUniversity", "name": "University of North Dakota"},
+  "knowsAbout": ["Applied machine learning", "Agentic AI", "AI agent security", "Model Context Protocol", "Power-grid security", "Anomaly detection", "Vulnerability research"],
+  "sameAs": [
+    "https://www.linkedin.com/in/akshay-ram-ramchandra-597b79105/",
+    "https://github.com/ar-ramchandra",
+    "https://scholar.google.com/citations?user=uY2CMloAAAAJ"
+  ]
+}
+</script>
 <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect width='100' height='100' rx='20' fill='%232E3E50'/><text x='50' y='68' font-size='54' font-family='Arial' font-weight='bold' fill='%2345B0AA' text-anchor='middle'>A</text></svg>">
 <style>
   :root{
@@ -113,6 +139,7 @@
       <a href="#about">About</a>
       <a href="#skills">Skills</a>
       <a href="#experience">Experience</a>
+      <a href="#security">Security</a>
       <a href="#projects">Projects</a>
       <a href="#publications">Publications</a>
     </div>
@@ -124,8 +151,9 @@
     <img class="avatar" src="assets/photo.jpg" alt="Akshay Ram Ramchandra">
     <div>
       <h1>Akshay Ram Ramchandra</h1>
-      <div class="role">Applied AI / ML Engineer</div>
-      <p class="tag">Agentic AI, LLMs, computer vision and MLOps. I take raw data from hypothesis
+      <div class="role">Applied AI / ML Engineer &amp; Security Researcher</div>
+      <p class="tag">Agentic AI, LLMs and machine learning for cybersecurity, from anomaly detection
+        for the power grid to vulnerabilities in AI agent tooling. I take raw data from hypothesis
         and prototype through experimentation to models running in production. MS in Computer
         Science, 14 publications.</p>
       <div class="cta">
@@ -148,7 +176,9 @@
       backed by an MS in Computer Science (GPA 4.0/4.0) and 14 publications. Before AI
       I spent eight years as a maritime navigational officer, so I bring an operator's pragmatism to
       research: clear metrics, honest tradeoffs across accuracy, latency and cost, and results that
-      hold up.</p>
+      hold up. At UND's Center for Cyber Security Research I apply this to security: intrusion and
+      anomaly detection for distributed energy resources, and the security of AI agents and the tools
+      they call. When I find a vulnerability, I report it through coordinated disclosure.</p>
   </div>
 </section>
 
@@ -163,6 +193,8 @@
       <div class="pills"><span class="pill">OpenCV</span><span class="pill">Multi-view Geometry</span><span class="pill">Epipolar Geometry</span><span class="pill">Triangulation</span><span class="pill">3D Reconstruction</span><span class="pill">Facial Recognition</span></div></div>
     <div class="skillgroup"><div class="label">Generative &amp; Agentic AI</div>
       <div class="pills"><span class="pill">LLMs</span><span class="pill">LangGraph</span><span class="pill">LangChain</span><span class="pill">RAG</span><span class="pill">Model Context Protocol</span><span class="pill">LoRA / PEFT</span><span class="pill">Prompt Engineering</span><span class="pill">Claude / GPT / Gemini</span><span class="pill">Llama / Mistral</span></div></div>
+    <div class="skillgroup"><div class="label">Security</div>
+      <div class="pills"><span class="pill">Vulnerability Research</span><span class="pill">Coordinated Disclosure</span><span class="pill">AI Agent &amp; MCP Security</span><span class="pill">Intrusion &amp; Anomaly Detection</span><span class="pill">Power-Grid / DER Security</span></div></div>
     <div class="skillgroup"><div class="label">MLOps &amp; Cloud</div>
       <div class="pills"><span class="pill">MLflow</span><span class="pill">FastAPI</span><span class="pill">Docker</span><span class="pill">Kubernetes</span><span class="pill">Terraform</span><span class="pill">Ansible</span><span class="pill">GitHub Actions</span><span class="pill">Argo CD</span><span class="pill">AWS</span><span class="pill">Azure</span><span class="pill">Grafana</span><span class="pill">Prometheus</span></div></div>
     <div class="skillgroup"><div class="label">Data &amp; Streaming</div>
@@ -206,6 +238,22 @@
       <div class="org">Anglo Eastern Ship Management</div>
       <ul>
         <li>Kept navigational watches and executed passage plans on ocean-going voyages; managed cargo operations and ship maintenance with an international crew of 10+.</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<section id="security">
+  <div class="wrap">
+    <h2>Security Research</h2>
+    <p class="note">Vulnerabilities I have found and reported through coordinated disclosure.</p>
+    <div class="item">
+      <div class="top"><h3>FastMCP: MCP clients could override values pinned by the server operator</h3><span class="when">Dec 2026</span></div>
+      <div class="org">GitHub Security Advisory <a href="https://github.com/PrefectHQ/fastmcp/security/advisories/GHSA-39xr-fv37-m88f" target="_blank" rel="noopener">GHSA-39xr-fv37-m88f</a> &middot; Moderate (CVSS 5.9) &middot; Credited reporter</div>
+      <ul>
+        <li>FastMCP is a widely used Python framework for building Model Context Protocol (MCP) servers for AI agents, with over 100 million monthly downloads on PyPI.</li>
+        <li>Found that an MCP client could use the keys of an object-typed tool argument to replace query parameters and cookies that the server operator had pinned on FastMCP's OpenAPI HTTP client, such as a tenant ID, and so read another tenant's data.</li>
+        <li>Reported it privately with a proof of concept and a test harness across Flask, FastAPI, Django and Express backends. Fixed in <a href="https://github.com/PrefectHQ/fastmcp/releases/tag/v4.2.10" target="_blank" rel="noopener">FastMCP 4.2.10</a>.</li>
       </ul>
     </div>
   </div>
