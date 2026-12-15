@@ -245,14 +245,14 @@
 <section id="security">
   <div class="wrap">
     <h2>Security Research</h2>
-    <p class="note">Vulnerabilities I have found and reported through coordinated disclosure.</p>
+    <p class="note">Selected vulnerability disclosures.</p>
     <div class="item">
-      <div class="top"><h3>FastMCP: MCP clients could override values pinned by the server operator</h3><span class="when">Dec 2026</span></div>
-      <div class="org">GitHub Security Advisory <a href="https://github.com/PrefectHQ/fastmcp/security/advisories/GHSA-39xr-fv37-m88f" target="_blank" rel="noopener">GHSA-39xr-fv37-m88f</a> &middot; Moderate (CVSS 5.9) &middot; Credited reporter</div>
+      <div class="top"><h3>Cross-tenant authorization bypass in FastMCP</h3><span class="when">Dec 2026</span></div>
+      <div class="org"><a href="https://github.com/PrefectHQ/fastmcp/security/advisories/GHSA-39xr-fv37-m88f" target="_blank" rel="noopener">GHSA-39xr-fv37-m88f</a> &middot; CWE-639 &middot; CVSS 5.9 (Moderate) &middot; Credited reporter</div>
       <ul>
-        <li>FastMCP is a widely used Python framework for building Model Context Protocol (MCP) servers for AI agents, with over 100 million monthly downloads on PyPI.</li>
-        <li>Found that an MCP client could use the keys of an object-typed tool argument to replace query parameters and cookies that the server operator had pinned on FastMCP's OpenAPI HTTP client, such as a tenant ID, and so read another tenant's data.</li>
-        <li>Reported it privately with a proof of concept and a test harness across Flask, FastAPI, Django and Express backends. Fixed in <a href="https://github.com/PrefectHQ/fastmcp/releases/tag/v4.2.10" target="_blank" rel="noopener">FastMCP 4.2.10</a>.</li>
+        <li>Discovered an authorization bypass in FastMCP, a widely used Python framework for Model Context Protocol (MCP) servers with over 100 million monthly PyPI downloads. An AI agent or MCP client could override server-enforced values, such as tenant IDs and credentials, and read other tenants' data.</li>
+        <li>Traced the root cause to OpenAPI parameter serialization and confirmed the impact with a reproducible test harness across Flask, FastAPI, Django and Express.</li>
+        <li>Reported it through coordinated disclosure. The maintainers shipped a fix in <a href="https://github.com/PrefectHQ/fastmcp/releases/tag/v4.2.10" target="_blank" rel="noopener">FastMCP 4.2.10</a> two days after the report and published a credited advisory.</li>
       </ul>
     </div>
   </div>
