@@ -280,6 +280,14 @@
         <li>Contributed the fix: both sides now require and verify certificates, with the remaining limits of the self-signed example certificate documented. Merged into pymodbus (PR #3189).</li>
       </ul>
     </div>
+    <div class="item">
+      <div class="top"><h3>Value-rank validation in the opcua-asyncio OPC UA server</h3><span class="when">Dec 2026</span></div>
+      <div class="org"><a href="https://github.com/FreeOpcUa/opcua-asyncio/pull/2173" target="_blank" rel="noopener">FreeOpcUa/opcua-asyncio PR #2173</a> &middot; CWE-20 &middot; Merged</div>
+      <ul>
+        <li>The asyncua server, a widely used Python OPC UA stack for industrial systems, accepted writes whose shape did not match a variable's declared ValueRank, such as a scalar written into an array variable, instead of rejecting them (<a href="https://github.com/FreeOpcUa/opcua-asyncio/issues/2162" target="_blank" rel="noopener">issue #2162</a>).</li>
+        <li>Contributed the fix with regression tests (<a href="https://github.com/FreeOpcUa/opcua-asyncio/pull/2163" target="_blank" rel="noopener">PR #2163</a>). The maintainer merged it in PR #2173, keeping the commit, and made the check the default for asyncua 3.0.</li>
+      </ul>
+    </div>
   </div>
 </section>
 
