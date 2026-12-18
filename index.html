@@ -263,6 +263,23 @@
         <li>Merged into pymodbus (PR #3188).</li>
       </ul>
     </div>
+    <div class="item">
+      <div class="top"><h3>Charger authentication for the Home Assistant OCPP integration</h3><span class="when">Dec 2026</span></div>
+      <div class="org"><a href="https://github.com/lbbrhzn/ocpp/pull/2303" target="_blank" rel="noopener">lbbrhzn/ocpp PR #2303</a> &middot; CWE-306 &middot; Merged</div>
+      <ul>
+        <li>Identified that the OCPP integration for Home Assistant identified electric-vehicle chargers only by the ID in the WebSocket path, so any device that could reach the port and knew a charger's ID could take over its session: it received Home Assistant's commands for that charger, and its meter values became the charger's sensors (<a href="https://github.com/lbbrhzn/ocpp/issues/2302" target="_blank" rel="noopener">issue #2302</a>).</li>
+        <li>Contributed the fix, implementing OCPP Security Profiles 1 and 2 as an opt-in per charger: a per-charger key checked with HTTP Basic authentication before the WebSocket handshake, compared in constant time, kept out of logs, with regression tests.</li>
+        <li>Merged into ocpp (PR #2303) after maintainer review.</li>
+      </ul>
+    </div>
+    <div class="item">
+      <div class="top"><h3>Mutual TLS in the pymodbus examples</h3><span class="when">Dec 2026</span></div>
+      <div class="org"><a href="https://github.com/pymodbus-dev/pymodbus/pull/3189" target="_blank" rel="noopener">pymodbus-dev/pymodbus PR #3189</a> &middot; CWE-295 &middot; Merged</div>
+      <ul>
+        <li>Found that the pymodbus TLS examples turned certificate verification off on both sides, so the example server accepted any client and the example client accepted any server, although they cite the MODBUS/TCP Security specification, which requires mutual authentication (<a href="https://github.com/pymodbus-dev/pymodbus/issues/3187" target="_blank" rel="noopener">issue #3187</a>).</li>
+        <li>Contributed the fix: both sides now require and verify certificates, with the remaining limits of the self-signed example certificate documented. Merged into pymodbus (PR #3189).</li>
+      </ul>
+    </div>
   </div>
 </section>
 
