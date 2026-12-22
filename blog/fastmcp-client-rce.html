@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Bypassing a fix: code execution in the FastMCP client — Akshay Ram Ramchandra</title>
+<meta name="description" content="How a malicious MCP server could make the FastMCP client call its own functions with server-chosen data, bypassing the fix for an earlier critical advisory (GHSA-c2xp-w798-5c6j, CVSS 8.8).">
+<meta name="author" content="Akshay Ram Ramchandra">
+<link rel="canonical" href="https://ar-ramchandra.github.io/blog/fastmcp-client-rce.html">
+<meta property="og:type" content="article">
+<meta property="og:url" content="https://ar-ramchandra.github.io/blog/fastmcp-client-rce.html">
+<meta property="og:title" content="Bypassing a fix: code execution in the FastMCP client">
+<meta property="og:description" content="A sanitized name can still be a real name. GHSA-c2xp-w798-5c6j, CVSS 8.8, fixed in FastMCP 4.2.11 and 3.4.17.">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect width='100' height='100' rx='20' fill='%232E3E50'/><text x='50' y='68' font-size='54' font-family='Arial' font-weight='bold' fill='%2345B0AA' text-anchor='middle'>A</text></svg>">
+<style>
+  :root{--navy:#2E3E50; --teal:#45B0AA; --ink:#2b2f36; --muted:#6b7785; --soft:#f4f6f8; --line:#e4e8ec}
+  *{box-sizing:border-box;margin:0;padding:0}
+  body{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;color:var(--ink);background:#fff;line-height:1.7;font-size:17px}
+  a{color:var(--teal);text-decoration:none}
+  a:hover{text-decoration:underline}
+  .wrap{max-width:760px;margin:0 auto;padding:0 24px}
+  nav{position:sticky;top:0;z-index:50;background:rgba(46,62,80,.97)}
+  nav .wrap{display:flex;align-items:center;justify-content:space-between;height:56px;max-width:960px}
+  nav .brand{color:#fff;font-weight:700;letter-spacing:.3px}
+  nav .links a{color:#c7d0da;margin-left:22px;font-size:14px;font-weight:500}
+  nav .links a:hover{color:#fff;text-decoration:none}
+  article{padding:44px 0 56px}
+  .meta{color:var(--muted);font-size:.9rem;margin-bottom:26px}
+  h1{font-size:2rem;line-height:1.2;color:var(--navy);margin-bottom:10px}
+  h2{font-size:1.3rem;color:var(--navy);margin:34px 0 12px}
+  p{margin-bottom:14px}
+  ul,ol{margin:0 0 14px 22px}
+  li{margin-bottom:6px}
+  code{font-family:SFMono-Regular,Menlo,Consolas,monospace;font-size:.88em;background:var(--soft);border:1px solid var(--line);border-radius:4px;padding:1px 5px}
+  pre{background:#26333f;color:#e6edf3;border-radius:8px;padding:14px 16px;overflow-x:auto;margin:0 0 16px;font-size:.86rem;line-height:1.55}
+  pre code{background:none;border:0;padding:0;color:inherit;font-size:inherit}
+  .box{background:var(--soft);border-left:4px solid var(--teal);border-radius:6px;padding:14px 18px;margin:0 0 22px}
+  .box p:last-child{margin-bottom:0}
+  footer{background:var(--navy);color:#b9c3ce;text-align:center;padding:26px 0;font-size:.88rem}
+  footer a{color:#fff}
+</style>
+</head>
+<body>
+<nav>
+  <div class="wrap">
+    <a class="brand" href="../">Akshay Ram Ramchandra</a>
+    <div class="links"><a href="../#security">Security</a><a href="./">Writing</a></div>
+  </div>
+</nav>
+
+<article>
+  <div class="wrap">
+    <h1>Bypassing a fix: code execution in the FastMCP client</h1>
+    <div class="meta">December 2026 &middot; <a href="https://github.com/PrefectHQ/fastmcp/security/advisories/GHSA-c2xp-w798-5c6j" target="_blank" rel="noopener">GHSA-c2xp-w798-5c6j</a> &middot; CVSS 8.8 (High) &middot; fixed in FastMCP 4.2.11 and 3.4.17</div>
+
+    <div class="box">
+      <p><strong>Short version.</strong> A malicious or compromised MCP server could make a FastMCP client call one of the client's own internal functions with data the server chose. On FastMCP 4.1.8 and later this led to code execution in the client process. It got past the fix for an earlier critical advisory. If your FastMCP client or proxy talks to MCP servers you don't fully control, upgrade to 4.2.11 (or 3.4.17 on the 3.x line).</p>
+    </div>
+
+    <h2>Clients trust servers more than they should</h2>
+    <p>Most MCP security discussion is about protecting servers from clients and models. The other direction matters too: an MCP client connects to servers it often didn't write, and those servers send it structured data to interpret. FastMCP's client turns server-supplied JSON schemas into Python types, so it can validate what a tool returns and what an elicitation request asks for. That conversion is a parser of untrusted input, running in the client.</p>
+
+    <h2>Where it started: an earlier fix</h2>
+    <p>In October, FastMCP published a critical advisory, <a href="https://github.com/PrefectHQ/fastmcp/security/advisories/GHSA-gpgx-58w2-xwwf" target="_blank" rel="noopener">GHSA-gpgx-58w2-xwwf</a>. When a schema referred back to its own root (<code>"$ref": "#"</code>), the client resolved that reference through the schema's <code>title</code>, and passed the title straight into a forward reference that Python evaluated. A server could put code in the title and the client would run it.</p>
+    <p>The fix sanitized the title, as every other name in that module already was. That stops a title from being an expression. This finding came from asking the next question about that fix: what can a title still be once it is sanitized?</p>
+
+    <h2>A clean name is still a name</h2>
+    <p>A sanitized title is a valid identifier, and identifiers are looked up. The forward reference for <code>"$ref": "#"</code> was resolved in the namespace of the schema-conversion module. If the server chose a title equal to the name of a function in that module, the reference resolved to that function instead of the class generated for the schema. Validating the server's data against the "type" then called the function with that data.</p>
+    <p>So the earlier fix closed "evaluate arbitrary code" but left "call any function in this module with my arguments." On FastMCP 4.1.8 and later, the functions reachable that way were enough to turn this into code execution in the client process. On older affected versions the server could still make the client call the wrong function. I'm leaving out the specific function names for now, since the fix shipped only days ago; the advisory has what you need to check exposure.</p>
+
+    <h2>How a server reaches it</h2>
+    <ul>
+      <li><strong>Tool results.</strong> The client calls a tool that advertises an output schema and returns structured content. The schema is converted when the result is parsed.</li>
+      <li><strong>Elicitation.</strong> A client with an elicitation handler converts the request's schema before the handler runs. A proxy built with <code>create_proxy()</code> relays elicitation this way by default, so an untrusted upstream server could reach the proxy process itself.</li>
+    </ul>
+    <p>Tool results relayed through a proxy are not converted in the proxy process, so that path stays with the downstream client.</p>
+
+    <h2>The fix</h2>
+    <p>A root reference now always resolves to the class generated for the root schema, whatever its title says. The title no longer decides what the reference points at, which closes both the original bug and this bypass. Upgrade to <a href="https://github.com/PrefectHQ/fastmcp/releases/tag/v4.2.11" target="_blank" rel="noopener">4.2.11</a> or <a href="https://github.com/PrefectHQ/fastmcp/releases/tag/v3.4.17" target="_blank" rel="noopener">3.4.17</a>. There is no patched 2.x release, so 2.x users need to move to 3.4.17 or newer.</p>
+
+    <h2>Timeline</h2>
+    <ul>
+      <li><strong>Dec 19:</strong> reported privately through GitHub. Accepted by the maintainers the same day.</li>
+      <li><strong>Dec 20:</strong> both fix branches (4.x and 3.x) checked against the original reproduction; the bypass no longer worked on either.</li>
+      <li><strong>Dec 22 (UTC):</strong> FastMCP 4.2.11 and 3.4.17 released, and the advisory published with credit.</li>
+    </ul>
+
+    <h2>Takeaways</h2>
+    <ul>
+      <li><strong>Review a fix by its sink, not its symptom.</strong> The first fix stopped the reported input from being evaluated. The question that found this was what else could still reach the same lookup.</li>
+      <li><strong>Don't let untrusted strings pick names in a namespace.</strong> Sanitizing makes a string a safe identifier; it doesn't make it a safe identifier to resolve. Resolve self-references structurally, as the final fix does.</li>
+      <li><strong>Treat MCP servers as untrusted input sources.</strong> Schemas, tool results and elicitation requests all come from the server. A client or proxy that connects to third-party servers inherits their trust problems.</li>
+    </ul>
+    <p>Thanks to <a href="https://github.com/zzstoatzz" target="_blank" rel="noopener">@zzstoatzz</a> and the FastMCP maintainers for triaging this the same day and shipping fixes on two release lines.</p>
+  </div>
+</article>
+
+<footer>
+  <div class="wrap"><a href="../">&larr; Back to ar-ramchandra.github.io</a></div>
+</footer>
+</body>
+</html>
