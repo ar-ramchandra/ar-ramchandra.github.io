@@ -141,6 +141,7 @@
       <a href="#security">Security</a>
       <a href="#projects">Projects</a>
       <a href="#publications">Publications</a>
+      <a href="blog/">Writing</a>
     </div>
   </div>
 </nav>
@@ -244,40 +245,42 @@
 <section id="security">
   <div class="wrap">
     <h2>Security Research</h2>
-    <p class="note">Selected vulnerability disclosures and fixes.</p>
+    <p class="note">Selected vulnerability disclosures and fixes. <a href="blog/">Write-ups &rarr;</a></p>
+    <div class="item">
+      <div class="top"><h3>Remote code execution in the FastMCP client</h3><span class="when">Dec 2026</span></div>
+      <div class="org"><a href="https://github.com/PrefectHQ/fastmcp/security/advisories/GHSA-c2xp-w798-5c6j" target="_blank" rel="noopener">GHSA-c2xp-w798-5c6j</a> &middot; CWE-95, CWE-470 &middot; CVSS 8.8 (High) &middot; Credited reporter &middot; <a href="blog/fastmcp-client-rce.html">Write-up</a></div>
+      <ul>
+        <li>Discovered and disclosed a client-side remote-code-execution flaw rated CVSS 8.8 (High) in FastMCP, a Python MCP framework with 100M+ monthly downloads, by showing that a malicious server's schema title could make a <code>"$ref": "#"</code> field call any function in the client's schema module, bypassing the fix for an earlier critical advisory (GHSA-gpgx-58w2-xwwf).</li>
+        <li>Drove the fix through coordinated disclosure: the maintainers accepted it the same day and shipped patches in <a href="https://github.com/PrefectHQ/fastmcp/releases/tag/v4.2.11" target="_blank" rel="noopener">4.2.11</a> and <a href="https://github.com/PrefectHQ/fastmcp/releases/tag/v3.4.17" target="_blank" rel="noopener">3.4.17</a>, which were verified against the original reproduction.</li>
+      </ul>
+    </div>
     <div class="item">
       <div class="top"><h3>Cross-tenant authorization bypass in FastMCP</h3><span class="when">Dec 2026</span></div>
       <div class="org"><a href="https://github.com/PrefectHQ/fastmcp/security/advisories/GHSA-39xr-fv37-m88f" target="_blank" rel="noopener">GHSA-39xr-fv37-m88f</a> &middot; CWE-639 &middot; CVSS 5.9 (Moderate) &middot; Credited reporter</div>
       <ul>
-        <li>Discovered an authorization bypass in FastMCP, a widely used Python framework for Model Context Protocol (MCP) servers with over 100 million monthly PyPI downloads. An AI agent or MCP client could override server-enforced values, such as tenant IDs and credentials, and read other tenants' data.</li>
-        <li>Traced the root cause to OpenAPI parameter serialization and confirmed the impact with a reproducible test harness across Flask, FastAPI, Django and Express.</li>
-        <li>Reported it through coordinated disclosure. The maintainers shipped a fix in <a href="https://github.com/PrefectHQ/fastmcp/releases/tag/v4.2.10" target="_blank" rel="noopener">FastMCP 4.2.10</a> two days after the report and published a credited advisory.</li>
+        <li>Discovered and disclosed a cross-tenant authorization bypass (CVSS 5.9) in FastMCP, a Python MCP framework with 100M+ monthly PyPI downloads, by tracing how OpenAPI parameter serialization let an AI agent or MCP client override server-enforced values such as tenant IDs and credentials, confirmed with a reproducible harness across Flask, FastAPI, Django and Express.</li>
+        <li>The maintainers shipped a fix in <a href="https://github.com/PrefectHQ/fastmcp/releases/tag/v4.2.10" target="_blank" rel="noopener">FastMCP 4.2.10</a> two days after the report and published a credited advisory.</li>
       </ul>
     </div>
     <div class="item">
       <div class="top"><h3>CSRF and DNS-rebinding fix in the pymodbus simulator</h3><span class="when">Dec 2026</span></div>
       <div class="org"><a href="https://github.com/pymodbus-dev/pymodbus/pull/3188" target="_blank" rel="noopener">pymodbus-dev/pymodbus PR #3188</a> &middot; CWE-352 &middot; Merged</div>
       <ul>
-        <li>Identified that the Modbus device simulator's web API in pymodbus, a widely used Python Modbus stack, changed device state on unauthenticated cross-site requests and bound to all interfaces, so a web page the operator visited could drive a simulator on localhost (CSRF, with DNS rebinding as a second path).</li>
-        <li>Reported it as <a href="https://github.com/pymodbus-dev/pymodbus/issues/3186" target="_blank" rel="noopener">issue #3186</a> and contributed the fix: reject cross-site and DNS-rebinding requests, bind localhost by default, with regression tests.</li>
-        <li>Merged into pymodbus (PR #3188).</li>
+        <li>Closed a cross-site request forgery and DNS-rebinding path (CWE-352) in the Modbus device simulator of pymodbus, a widely used Python Modbus stack, where any web page the operator visited could change simulated device state, by contributing a merged fix (<a href="https://github.com/pymodbus-dev/pymodbus/pull/3188" target="_blank" rel="noopener">PR #3188</a>) that rejects cross-site and rebinding requests and binds to localhost by default, with regression tests (reported as <a href="https://github.com/pymodbus-dev/pymodbus/issues/3186" target="_blank" rel="noopener">issue #3186</a>).</li>
       </ul>
     </div>
     <div class="item">
       <div class="top"><h3>Charger authentication for the Home Assistant OCPP integration</h3><span class="when">Dec 2026</span></div>
       <div class="org"><a href="https://github.com/lbbrhzn/ocpp/pull/2303" target="_blank" rel="noopener">lbbrhzn/ocpp PR #2303</a> &middot; CWE-306 &middot; Merged</div>
       <ul>
-        <li>Identified that the OCPP integration for Home Assistant identified electric-vehicle chargers only by the ID in the WebSocket path, so any device that could reach the port and knew a charger's ID could take over its session: it received Home Assistant's commands for that charger, and its meter values became the charger's sensors (<a href="https://github.com/lbbrhzn/ocpp/issues/2302" target="_blank" rel="noopener">issue #2302</a>).</li>
-        <li>Contributed the fix, implementing OCPP Security Profiles 1 and 2 as an opt-in per charger: a per-charger key checked with HTTP Basic authentication before the WebSocket handshake, compared in constant time, kept out of logs, with regression tests.</li>
-        <li>Merged into ocpp (PR #2303) after maintainer review.</li>
+        <li>Secured electric-vehicle charger sessions in the Home Assistant OCPP integration against takeover by any device that knew a charger's ID (CWE-306, <a href="https://github.com/lbbrhzn/ocpp/issues/2302" target="_blank" rel="noopener">issue #2302</a>), by implementing OCPP Security Profiles 1 and 2 as an opt-in per-charger key, checked with HTTP Basic authentication before the WebSocket handshake, compared in constant time and kept out of logs; merged after maintainer review (PR #2303) with regression tests.</li>
       </ul>
     </div>
     <div class="item">
       <div class="top"><h3>Mutual TLS in the pymodbus examples</h3><span class="when">Dec 2026</span></div>
       <div class="org"><a href="https://github.com/pymodbus-dev/pymodbus/pull/3189" target="_blank" rel="noopener">pymodbus-dev/pymodbus PR #3189</a> &middot; CWE-295 &middot; Merged</div>
       <ul>
-        <li>Found that the pymodbus TLS examples turned certificate verification off on both sides, so the example server accepted any client and the example client accepted any server, although they cite the MODBUS/TCP Security specification, which requires mutual authentication (<a href="https://github.com/pymodbus-dev/pymodbus/issues/3187" target="_blank" rel="noopener">issue #3187</a>).</li>
-        <li>Contributed the fix: both sides now require and verify certificates, with the remaining limits of the self-signed example certificate documented. Merged into pymodbus (PR #3189).</li>
+        <li>Restored mutual authentication in the pymodbus TLS examples (CWE-295), which accepted any client and any server despite citing the MODBUS/TCP Security specification (<a href="https://github.com/pymodbus-dev/pymodbus/issues/3187" target="_blank" rel="noopener">issue #3187</a>), by making both sides require and verify certificates and documenting the limits of the self-signed example certificate; merged in PR #3189.</li>
       </ul>
     </div>
   </div>
