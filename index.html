@@ -245,7 +245,19 @@
 <section id="security">
   <div class="wrap">
     <h2>Security Research</h2>
-    <p class="note">Selected vulnerability disclosures and fixes. <a href="blog/">Write-ups &rarr;</a></p>
+    <p class="note">Credited reporter of 15 published security advisories, 12 of them rated High, and author of merged security fixes. <a href="blog/">Write-ups &rarr;</a></p>
+    <div class="item">
+      <div class="top"><h3>Code execution and data exposure in Ludwig</h3><span class="when">Dec 2026</span></div>
+      <div class="org">Five published advisories &middot; CVSS 7.5 to 8.8 (all High) &middot; Credited reporter</div>
+      <ul>
+        <li>Discovered and disclosed five High-severity vulnerabilities in Ludwig, a machine-learning framework with more than 11,000 GitHub stars; the maintainers published credited advisories and fixed all five in <a href="https://github.com/ludwig-ai/ludwig/releases/tag/v0.18.5" target="_blank" rel="noopener">version 0.18.5</a>.</li>
+        <li><a href="https://github.com/ludwig-ai/ludwig/security/advisories/GHSA-cqp4-mf6f-c6g4" target="_blank" rel="noopener">GHSA-cqp4-mf6f-c6g4</a> (CVSS 8.8, CWE-502): a crafted Parquet or Feather dataset could run code when Ludwig read it, if Ray was installed.</li>
+        <li><a href="https://github.com/ludwig-ai/ludwig/security/advisories/GHSA-336q-f8f3-cxgx" target="_blank" rel="noopener">GHSA-336q-f8f3-cxgx</a> (CVSS 8.8, CWE-345, CWE-502): a user who could write next to a shared dataset could replace the training data of other users and, with Ray installed, run code.</li>
+        <li><a href="https://github.com/ludwig-ai/ludwig/security/advisories/GHSA-cj62-6mph-4qq2" target="_blank" rel="noopener">GHSA-cj62-6mph-4qq2</a> (CVSS 7.8, CWE-59): planted symbolic links made a training run overwrite other files of the user who started it.</li>
+        <li><a href="https://github.com/ludwig-ai/ludwig/security/advisories/GHSA-c7p9-rq69-g458" target="_blank" rel="noopener">GHSA-c7p9-rq69-g458</a> (CVSS 7.5, CWE-200): cloud storage credentials were stored in MLflow and Aim, where anyone who could read the tracker could see them.</li>
+        <li><a href="https://github.com/ludwig-ai/ludwig/security/advisories/GHSA-q2jc-3ch3-6277" target="_blank" rel="noopener">GHSA-q2jc-3ch3-6277</a> (CVSS 7.5, CWE-770): one unauthenticated request could use up the memory of the prediction server and stop it.</li>
+      </ul>
+    </div>
     <div class="item">
       <div class="top"><h3>Remote code execution in the FastMCP client</h3><span class="when">Dec 2026</span></div>
       <div class="org"><a href="https://github.com/PrefectHQ/fastmcp/security/advisories/GHSA-c2xp-w798-5c6j" target="_blank" rel="noopener">GHSA-c2xp-w798-5c6j</a> &middot; CWE-95, CWE-470 &middot; CVSS 8.8 (High) &middot; Credited reporter &middot; <a href="blog/fastmcp-client-rce.html">Write-up</a></div>
@@ -260,6 +272,21 @@
       <ul>
         <li>Discovered and disclosed a cross-tenant authorization bypass (CVSS 5.9) in FastMCP, a Python MCP framework with 100M+ monthly PyPI downloads, by tracing how OpenAPI parameter serialization let an AI agent or MCP client override server-enforced values such as tenant IDs and credentials, confirmed with a reproducible harness across Flask, FastAPI, Django and Express.</li>
         <li>The maintainers shipped a fix in <a href="https://github.com/PrefectHQ/fastmcp/releases/tag/v4.2.10" target="_blank" rel="noopener">FastMCP 4.2.10</a> two days after the report and published a credited advisory.</li>
+      </ul>
+    </div>
+    <div class="item">
+      <div class="top"><h3>SQL allowlist bypass and SSRF in Langroid</h3><span class="when">Dec 2026</span></div>
+      <div class="org"><a href="https://github.com/langroid/langroid/security/advisories/GHSA-5v53-fvqf-3gq2" target="_blank" rel="noopener">GHSA-5v53-fvqf-3gq2</a>, <a href="https://github.com/langroid/langroid/security/advisories/GHSA-qw9h-5m2g-rgjx" target="_blank" rel="noopener">GHSA-qw9h-5m2g-rgjx</a> &middot; CWE-436, CWE-918, CWE-400 &middot; CVSS 7.1 (High) each &middot; Credited reporter</div>
+      <ul>
+        <li>Discovered and disclosed two High-severity vulnerabilities in Langroid, a multi-agent LLM framework: on SQL Server, a <code>DELETE</code> written after a <code>SELECT</code> without a semicolon passed the read-only check of its SQL agent; and a malicious MCP server could make the host send requests to internal services and freeze a shared process, through remote references in a tool schema.</li>
+        <li>Both were fixed in <a href="https://github.com/langroid/langroid/releases/tag/0.71.10" target="_blank" rel="noopener">version 0.71.10</a>.</li>
+      </ul>
+    </div>
+    <div class="item">
+      <div class="top"><h3>Unauthenticated denial of service in Glances</h3><span class="when">Dec 2026</span></div>
+      <div class="org"><a href="https://github.com/nicolargo/glances/security/advisories/GHSA-r8cv-8799-x5hw" target="_blank" rel="noopener">GHSA-r8cv-8799-x5hw</a> &middot; CWE-770 &middot; CVSS 5.9 (Moderate) &middot; Credited reporter</div>
+      <ul>
+        <li>Discovered and disclosed an unbounded queue of password checks in Glances, a system monitor with more than 34,000 GitHub stars, which let a client without a password, sending from many addresses, block new logins and exhaust the memory of the server; fixed in version 5.0.1.</li>
       </ul>
     </div>
     <div class="item">
@@ -281,6 +308,13 @@
       <div class="org"><a href="https://github.com/pymodbus-dev/pymodbus/pull/3189" target="_blank" rel="noopener">pymodbus-dev/pymodbus PR #3189</a> &middot; CWE-295 &middot; Merged</div>
       <ul>
         <li>Restored mutual authentication in the pymodbus TLS examples (CWE-295), which accepted any client and any server despite citing the MODBUS/TCP Security specification (<a href="https://github.com/pymodbus-dev/pymodbus/issues/3187" target="_blank" rel="noopener">issue #3187</a>), by making both sides require and verify certificates and documenting the limits of the self-signed example certificate; merged in PR #3189.</li>
+      </ul>
+    </div>
+    <div class="item">
+      <div class="top"><h3>Untrusted project folders in KiCad MCP Pro</h3><span class="when">Dec 2026</span></div>
+      <div class="org">Five published advisories &middot; CVSS 6.1 to 7.8 &middot; Credited reporter</div>
+      <ul>
+        <li>Disclosed five vulnerabilities in an MCP server for the KiCad circuit-design tool, including two ways for an untrusted project folder to run code (CVSS 7.8): <a href="https://github.com/oaslananka/kicad-mcp-pro/security/advisories/GHSA-v6ff-cv3j-3mff" target="_blank" rel="noopener">GHSA-v6ff-cv3j-3mff</a>, <a href="https://github.com/oaslananka/kicad-mcp-pro/security/advisories/GHSA-p7hh-jx2m-7q92" target="_blank" rel="noopener">GHSA-p7hh-jx2m-7q92</a>, <a href="https://github.com/oaslananka/kicad-mcp-pro/security/advisories/GHSA-m2px-pjg4-cqxj" target="_blank" rel="noopener">GHSA-m2px-pjg4-cqxj</a>, <a href="https://github.com/oaslananka/kicad-mcp-pro/security/advisories/GHSA-rc25-pjr3-2pxf" target="_blank" rel="noopener">GHSA-rc25-pjr3-2pxf</a> and <a href="https://github.com/oaslananka/kicad-mcp-pro/security/advisories/GHSA-7fjj-cjx4-x966" target="_blank" rel="noopener">GHSA-7fjj-cjx4-x966</a>. All are fixed.</li>
       </ul>
     </div>
   </div>
